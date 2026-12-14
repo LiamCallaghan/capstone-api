@@ -1,0 +1,17 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Drinks {
+  id          Int                                         @id(map: "drinks_pkey") @default(autoincrement())
+  name        String
+  ingredient1 String
+  ingredient2 String?
+  ingredient3 String?
+  ingredient4 String?
+  ingredient5 String?
+  method      String
+  createdAt   DateTime(storage: timestamp, precision: 6)? @default(now()) @map("created_at")
+  updatedAt   DateTime(storage: timestamp, precision: 6)? @default(now()) @map("updated_at")
+
+  @@map("drinks")
+}
